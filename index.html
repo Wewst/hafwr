@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Pirate App</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pirata+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <div id="main-page" class="main-page">
+    
+    <div class="tab-bar">
+      <div class="tab-item active" data-tab="home">Главная</div>
+      <div class="tab-item" data-tab="games">Игры</div>
+      <a class="tab-item disabled" href="https://t.me/FOLLENSHAIDbot?startapp=news" target="_blank" style="text-decoration: none;">Новости</a>
+    </div>
+
+    
+    <div id="home" class="tab-content active">
+      <div class="game-subtitle"></div>
+    </div>
+
+<div id="games" class="tab-content">
+      <div class="game-header">Игры</div>
+      <div class="game-subtitle">Выберите игру для запуска.</div>
+
+<div class="game-card">
+        <div class="game-title">Подземелья</div>
+        <a href="https://t.me/FOLLENSHAIDbot?startapp=dungeon" class="game-button" target="_blank">Запустить</a>
+      </div>
+      <div class="game-card">
+        <div class="game-title">Покер</div>
+        <a href="https://t.me/FOLLENSHAIDbot?startapp=poker" class="game-button" target="_blank">Запустить</a>
+      </div>
+    </div>
+
+   
+    <div class="top-bar">
+      <div class="search-container" id="searchContainer">
+        <span class="icon">🔍</span>
+        <input
+          type="text"
+          placeholder="Поиск"
+          id="searchInput"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        <button class="cancel-button" id="cancelButton">Отменить</button>
+      </div>
+    </div>
+
+   
+    <div class="rain"></div>
+    
+    
+    <div class="carousel" id="carousel">c
+      <div class="card">
+        <div class="card-content">
+          <div class="card-left">
+            <h2>Магазин 1</h2>
+            <button onclick="openShop1();">Вдуем вместе!</button>
+          </div>
+          <img src="https://i.postimg.cc/qMnQBGwR/2025-07-01-222643.png" alt="icon" style="width: 24px; height: 24px;">
+        </div>
+        <div class="dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="card-left">
+            <h2>Магазин 2</h2>
+           <button onclick="openShop2();">Вдуем вместе!</button>
+          </div>
+          <svg viewBox="0 0 24 24"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5z"/></svg>
+        </div>
+        <div class="dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="card-left">
+            <h2>Магазин 3</h2>
+           <button onclick="openShop3();">Вдуем вместе!</button>
+          </div>
+          <svg viewBox="0 0 24 24"><path d="M11 9h2V3h-2v6zm5-6v6h2V3h-2zM6 3v6h2V3H6zM4 10v2h16v-2H4zm0 4v7h16v-7H4z"/></svg>
+        </div>
+        <div class="dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="card-left">
+            <h2>Магазин 4</h2>
+           <button onclick="openShop4();">Вдуем вместе!</button>
+          </div>
+          <svg viewBox="0 0 24 24"><path d="M21 6.5l-9-5-9 5V18l9 5 9-5V6.5zM12 3.04l6.76 3.76L12 10.56 5.24 6.8 12 3.04zM5 8.5l6.5 3.61v7.64L5 16.14V8.5zm14 0v7.64l-6.5 3.61v-7.64L19 8.5z"/></svg>
+        </div>
+        <div class="dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cabinet-page" class="cabinet-page fade-in">
+    <div class="cabinet-container">
+      <div class="avatar-section">
+        <div class="avatar" id="avatar">
+          
+        </div>
+
+        <div class="level-username-wrapper">
+          <div class="level-label" id="level-label">Юнга</div>
+          <div class="username" id="username">Загрузка...</div>
+        </div>
+      </div>
+
+      <div class="cabinet-card">
+        <div class="card-header">
+          <div><span id="balance">0</span> <span class="pirate-currency">P‌</span></div>
+          <button onclick="showPaymentPage()">Пополнить</button>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box clickable" onclick="showExpensesPage()">
+            Расходы<br>
+            <strong id="expenses-sum">0 <span class="pirate-currency">P</span></strong>
+          </div>
+          <div class="info-box">Подключённые<br>услуги и сервисы ⚙️⚓️</div>
+        </div>
+
+        <div class="tariff-title">Пиратская карьера</div>
+        <div class="career-scroll" id="career-scroll">
+          <button class="career-button active" onclick="changeLevel('Юнга', this)">Юнга</button>
+          <button class="career-button" onclick="changeLevel('Крыса трюма', this)">Крыса трюма</button>
+          <button class="career-button" onclick="changeLevel('Корсар', this)">Корсар</button>
+          <button class="career-button" onclick="changeLevel('Штурман', this)">Штурман</button>
+          <button class="career-button" onclick="changeLevel('Бывалый пёс', this)">Бывалый пёс</button>
+        </div>
+      </div>
+
+      <div class="button-block">
+        <button type="button" onclick="showReviewsPage(); triggerVibration();">Отзывы о Follen & Shaid</button>
+        <a href="https://t.me/FOllENSHAID_bot" target="_blank" style="text-decoration: none;">
+          <button type="button" onclick="triggerVibration()">Связь с капитаном</button>
+        </a>
+        <button type="button" onclick="showProfilePage()">Управление профилем</button>
+      </div>
+    </div>
+  </div>
+
+   
+  <div id="career-popup-overlay">
+    <div id="career-popup">
+      <h2 id="career-title">Заголовок</h2>
+      <p id="career-text">Описание уровня</p>
+      <button onclick="closeCareerPopup()">Понял!</button>
+    </div>
+  </div>
+
+
+<div class="bottom-nav">
+ 
+  <div class="nav-item" id="storage-nav-item">
+    <div style="display: flex; flex-direction: column; align-items: center;">
+      <svg class="icon-glow" width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none">
+        
+        <ellipse cx="32" cy="14" rx="18" ry="6" stroke="currentColor" stroke-width="3" />
+        <path d="M14 14 v36 a18 6 0 0 0 36 0 v-36" stroke="currentColor" stroke-width="3" fill="none"/>
+        <ellipse cx="32" cy="50" rx="18" ry="6" stroke="currentColor" stroke-width="3" />
+        
+        <line x1="24" y1="14" x2="24" y2="50" stroke="currentColor" stroke-width="3"/>
+        <line x1="40" y1="14" x2="40" y2="50" stroke="currentColor" stroke-width="3"/>
+      </svg>
+      <span class="label">Склад</span>
+    </div>
+  </div>
+
+  
+  <div class="nav-item" id="treasure-nav-item">
+    <div class="nav-icon-container">
+      
+      <svg class="down-arrow-icon" width="40" height="40" viewBox="0 0 64 64" fill="none">
+        <path d="M20 26 L32 38 L44 26" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      
+      <div class="follenshaid-text" id="follenshaidText" style="display:none;">
+  FOLLENSHAID
+</div>
+      
+      
+      <span class="label">Главная</span>
+    </div>
+  </div>
+
+  
+  <div class="nav-item" id="cabinet-nav-item">
+    <div style="display: flex; flex-direction: column; align-items: center;">
+      <svg class="icon-glow" width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none">
+        
+        <path d="M22 20 Q22 14 32 14 Q42 14 42 20" stroke="currentColor" stroke-width="3" fill="none" />
+        <rect x="18" y="24" width="28" height="24" rx="2" stroke="currentColor" stroke-width="3" fill="none" />
+        <line x1="32" y1="24" x2="32" y2="48" stroke="currentColor" stroke-width="3" />
+      </svg>
+      <span class="label">Каюта</span>
+    </div>
+  </div>
+</div>
+
+
+<div id="storage-page" class="storage-page" style="display: none;">
+  <div class="container">
+    <header>
+      <div class="header-actions">
+        <div class="header-action">
+        </div>
+      </div>
+    </header>
+    
+    <div class="tabs">
+      <div class="tab active" data-tab="cart">Склад</div>
+      <div class="tab" data-tab="ordered">Добыча</div>
+    </div>
+      
+      <div class="filter-buttons">
+        <button class="filter-btn active">Все клады</button>
+        <button class="filter-btn">Со скидкой</button>
+        <button class="filter-btn">Избранное</button>
+        <button class="filter-btn">Электроника</button>
+        <button class="filter-btn">Аксессуары</button>
+      </div>
+      
+      <div class="cart-items" id="cart-items">
+        
+      </div>
+      
+      <div class="shipping-options">
+        <div class="shipping-option">
+          <div class="option-select selected"></div>
+          <div class="option-details">
+            <div class="option-title">Стандартная доставка</div>
+            <div class="option-desc">3-5 рабочих дней</div>
+          </div>
+          <div class="option-price free-shipping">Бесплатно</div>
+        </div>
+        <div class="shipping-option">
+          <div class="option-select"></div>
+          <div class="option-details">
+            <div class="option-title">Экспресс-доставка</div>
+            <div class="option-desc">1-2 рабочих дня</div>
+          </div>
+          <div class="option-price">490 ₽</div>
+        </div>
+      </div>
+      
+      <div class="cart-total">
+        <div class="total-row">
+          <span class="total-label">Клады (<span id="items-count">0</span>)</span>
+          <span class="total-value" id="subtotal-value">0 ₽</span>
+        </div>
+        <div class="total-row">
+          <span class="total-label">Скидка</span>
+          <span class="total-value discount" id="discount-value">0 ₽</span>
+        </div>
+        <div class="total-row">
+          <span class="total-label">Доставка</span>
+          <span class="total-value" id="delivery-value">Бесплатно</span>
+        </div>
+        <div class="total-row grand-total">
+          <span class="total-label">Итого</span>
+          <span class="total-value" id="total-value">0 ₽</span>
+        </div>
+      </div>
+      
+      <div class="quick-actions">
+        <div class="quick-action">
+          <i class="fas fa-heart"></i>
+          <span>В избранное</span>
+        </div>
+        <div class="quick-action">
+          <i class="fas fa-share-alt"></i>
+          <span>Поделиться</span>
+        </div>
+      </div>
+      
+      <button class="checkout-btn" id="checkout-btn" disabled>Перейти к оплате</button>
+      
+      <div class="suggestions">
+        <h3>С этим товаром покупают <span class="recommendation-badge">Для вас</span></h3>
+        <div class="suggestion-scroll" id="suggestions">
+          
+        </div>
+      </div>
+    </div>
+    
+    <div class="ordered-content hidden">
+      <div class="recently-ordered">
+        <h3>Недавние добыча</h3>
+        <div id="order-history">
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="checkout-page" id="checkout-page">
+    <div class="checkout-header">
+      <button class="back-btn" id="back-btn">
+        <i class="fas fa-arrow-left"></i> Назад
+      </button>
+      <h2>Оформление заказа</h2>
+    </div>
+    
+    <div class="checkout-content">
+      <h2>Страница оплаты</h2>
+      <p>Здесь будет ваша заготовка для оформления заказа</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+
+<div id="expenses-page" class="expenses-page">
+  <div class="expenses-header">
+    <div class="expenses-title"></div>
+    <div style="width: 80px;"></div> 
+  </div>
+
+  <div class="top-boxes">
+    <div class="top-box">
+      <div>Всего</div>
+      <div id="total-month">0 ₽</div>
+    </div>
+    <div class="top-box">
+      <div>Сегодня</div>
+      <div id="total-today">0 ₽</div>
+    </div>
+  </div>
+
+  <div class="month-nav">
+    <button onclick="prevMonth()">←</button>
+    <div class="month-title" id="current-month">Август 2025</div>
+    <button onclick="nextMonth()">→</button>
+  </div>
+
+  <table class="calendar">
+    <thead>
+      <tr>
+        <th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th>
+      </tr>
+    </thead>
+    <tbody id="calendar-body"></tbody>
+  </table>
+
+  <div class="expense-list" id="expense-list">
+    
+  </div>
+</div>
+
+ 
+  <div id="profile-page">
+    
+    <div class="profile-management-container">
+      <h1>Управление профилем</h1>
+
+      <div class="tabs">
+        <div class="tab active">Основные данные</div>
+        <div class="tab">Вид профиля</div>
+      </div>
+
+      <div class="section profile" onclick="handleProfileClick('Профиль')">
+        <div class="profile-row">
+          <div class="profile-details">
+            <div class="profile-name" id="profile-username">Загрузка...</div>
+            <div class="profile-label">Вольный моряк</div>
+            <div class="profile-label">Номер профиля: <span id="profile-number">•••</span></div>
+            <div class="profile-label">На FollenShaid с <span id="join-date">•••</span></div>
+          </div>
+          <div class="profile-pic" id="profile-avatar-img"></div>
+        </div>
+      </div>
+
+      <div class="section confirmation">
+        <div class="section-title">Подтверждение данных</div>
+        <div class="field-block" onclick="handleProfileClick('https://t.me/FOLLENSHAIDbot?startapp=c42bb671a2141229')">
+          <div class="field-label">Для частных лиц</div>
+          <div class="field-value">По документам, личному кабинету в банке или через Госуслуги</div>
+        </div>
+
+        <div class="field-block" onclick="handleProfileClick('https://t.me/FOLLENSHAIDbot?startapp=22f807ee776b6229')">
+          <div class="field-label">Для самозанятых</div>
+          <div class="field-value">По профилю на Госуслугах, T-ID или Сбер ID</div>
+        </div>
+
+        <div class="field-block" onclick="handleProfileClick('Для юридических лиц и ИП')">
+          <div class="field-label">Для юридических лиц и ИП</div>
+          <div class="field-value">По реквизитам или личному кабинету в банке</div>
+        </div>
+      </div>
+
+      <div class="section community" onclick="handleProfileClick('Привязка карты')">
+        <div class="section-title">Привязка банковской карты</div>
+        <div class="field-block" onclick="handleProfileClick('Введи данные')">
+          <div class="field-value">Введи данные</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<div id="products-page" style="display: none;">
+  
+  <div class="catalog-header">
+     <div class="catalog-nav">
+    </div>
+    
+    <div class="catalog-logo">FOLLEN & SHAID</div>
+
+    
+    <div class="search-container-compact">
+      <input type="text" class="search-input-compact" placeholder="Поиск товаров..." id="searchInputProducts">
+      <div class="search-icon-compact">🔍</div>
+    </div>
+    
+  
+    <div class="filters-compact">
+      <div class="filter-chip active" data-category="all">Все</div>
+      <div class="filter-chip" data-category="watches">Часы</div>
+      <div class="filter-chip" data-category="headphones">Наушники</div>
+      <div class="filter-chip" data-category="jewelry">Украшения</div>
+      <div class="filter-chip" data-category="tshirts">Одежда</div>
+      <div class="filter-chip" data-category="electronics">Электроника</div>
+    </div>
+  </div>
+  
+  <div class="products-grid-ios" id="productsFeed">
+    <div class="loading-indicator">
+      <div>Загрузка товаров...</div>
+    </div>
+  </div>
+</div>
+
+<div class="ios-modal" id="productModal">
+  <div class="modal-content">
+    <div class="modal-scrollable">
+      <div class="product-modal-content">
+        <div class="product-gallery" style="position: relative;">
+        </div>
+        
+        <div class="product-info">
+          <h2 id="modalTitle">Название товара</h2>
+          <div class="product-price-large" id="modalPrice">0 ₽</div>
+          <p class="product-description" id="modalDescription">Описание товара...</p>
+        </div>
+        
+        <div class="store-preview" onclick="openStore()">
+          <div class="store-header">
+            <div class="store-avatar">M</div>
+            <div class="store-info">
+              <h4>Магазин Premium</h4>
+              <div class="store-rating">★ 4.8 (124 отзыва)</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal-actions">
+          <button class="modal-btn btn-primary" onclick="addToCartFromModal()">
+            📦 Добавить в склад
+          </button>
+          <button class="modal-btn btn-secondary" onclick="checkoutProduct()">
+            ⚡️ Быстрый заказ
+          </button>
+          <button class="modal-btn btn-outline" onclick="openReviews()">
+            💬 Смотреть отзывы
+          </button>
+          <button class="modal-btn btn-outline" onclick="closeProductModal()" style="margin-top: 10px;">
+            ✕ Закрыть
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  <div id="payment-page" class="payment-page">
+    <div class="payment-container">
+      <div class="payment-header">
+        <h1 class="payment-title">Пополнение баланса</h1>
+      </div>
+
+      <div class="payment-carousel-wrap">
+        <div class="payment-carousel" id="payment-cards">
+          
+        </div>
+      </div>
+
+      <div class="payment-controls">
+        <button class="payment-btn" onclick="addNewCard()">+ Добавить карту</button>
+        <button class="payment-btn" onclick="showPaymentModal()">Другие способы</button>
+      </div>
+
+      <div class="payment-panel">
+        <div class="payment-row">
+          <span class="payment-label">Сумма пополнения</span>
+          <span class="payment-big" id="payment-amount">0 P</span>
+        </div>
+        
+        <div class="payment-form-row">
+          <input type="number" class="payment-input" id="amount-input" placeholder="Введите сумму" min="10" step="10">
+          <button class="payment-voice-input-btn" onclick="startVoiceInput()">🎤</button>
+        </div>
+
+        <div class="payment-quick-amounts">
+          <button class="payment-btn" onclick="setAmount(100)">100 P</button>
+          <button class="payment-btn" onclick="setAmount(500)">500 P</button>
+          <button class="payment-btn" onclick="setAmount(1000)">1000 P</button>
+          <button class="payment-btn" onclick="setAmount(5000)">5000 P</button>
+        </div>
+
+        <div class="payment-row">
+          <span class="payment-label">Комиссия</span>
+          <span class="payment-big" id="commission">3%</span>
+        </div>
+        <div class="payment-row">
+          <span class="payment-label">Итого к зачислению</span>
+          <span class="payment-big" id="net-amount">0 P</span>
+        </div>
+      </div>
+
+      <button class="payment-pay" onclick="processPayment()">Пополнить</button>
+    </div>
+  </div>
+
+
+  <div class="payment-modal" id="payment-modal">
+    <div class="payment-modal-content">
+      <h2>Другие способы оплаты</h2>
+      <div class="payment-form-grid">
+        <button class="payment-btn" onclick="selectPaymentMethod('qiwi')">QIWI</button>
+        <button class="payment-btn" onclick="selectPaymentMethod('yoomoney')">ЮMoney</button>
+        <button class="payment-btn" onclick="selectPaymentMethod('cryptocurrency')">Криптовалюта</button>
+        <button class="payment-btn" onclick="selectPaymentMethod('bank')">Банковский перевод</button>
+      </div>
+      <button class="payment-btn" style="margin-top: 15px;" onclick="hidePaymentModal()">Отмена</button>
+    </div>
+  </div>
+
+
+<div id="card-modal" class="payment-modal">
+  <div class="payment-modal-content">
+    <h2>Добавить банковскую карту</h2>
+    
+    <div class="payment-form-row">
+      <label class="payment-form-label">Номер карты</label>
+      <input type="text" class="payment-form-input" id="cardNumberInput" placeholder="1234 5678 9012 3456" maxlength="19">
+      <div id="cardBrand" class="payment-auto-brand"></div>
+    </div>
+    
+    <div class="payment-form-row">
+      <label class="payment-form-label">Имя держателя</label>
+      <input type="text" class="payment-form-input card-holder-input" id="cardHolderInput" placeholder="IVAN IVANOV">
+    </div>
+    
+    <div class="payment-form-grid">
+      <div class="payment-form-row">
+        <label class="payment-form-label">Срок действия</label>
+        <input type="text" class="payment-form-input" id="cardExpiryInput" placeholder="MM/ГГ" maxlength="5">
+      </div>
+      <div class="payment-form-row">
+        <label class="payment-form-label">CVC/CVV</label>
+        <input type="password" class="payment-form-input" id="cardCvcInput" placeholder="123" maxlength="4" inputmode="numeric">
+      </div>
+    </div>
+    
+    <div class="payment-form-row">
+      <button class="payment-btn" id="deleteCardBtn" style="background: rgba(255,59,48,.1); color: #ff3b30; display: none;">Удалить карту</button>
+    </div>
+    
+    <div class="payment-form-row">
+      <button class="payment-pay" id="saveCardBtn">Сохранить карту</button>
+    </div>
+    
+    <button class="payment-btn" style="margin-top: 10px;" onclick="hideAddCardModal()">Отмена</button>
+  </div>
+</div>
+
+
+<div id="success-modal" class="payment-modal">
+  <div class="payment-modal-content" style="text-align: center;">
+    <div class="payment-success-checkmark"></div>
+    <h3>Пополнение успешно!</h3>
+    <p id="success-amount">Сумма: 0 P</p>
+    <button class="payment-pay" onclick="hideSuccessModal()">OK</button>
+  </div>
+</div>
+
+
+<div id="reviews-page" class="reviews-page">
+  <div class="review-back-btn" onclick="hideReviewsPage()">
+    <i class="fas fa-arrow-left"></i>
+  </div>
+  
+  <div class="reviews-logo">FOLLEN & SHAID</div>
+  
+  <div class="reviews-container">
+    <div id="review-form-container">
+      <div class="review-form" id="review-form">
+        <h2>Оставьте ваш отзыв</h2>
+        <div class="review-form-group">
+          <textarea class="review-textarea" placeholder="Поделитесь вашим мнением..." id="review-text" maxlength="500"></textarea>
+          <div class="review-char-count"><span id="review-char-remaining">500</span> осталось</div>
+          <div class="review-error-message" id="review-profanity-error">Пожалуйста, избегайте нецензурной лексики в отзывах</div>
+        </div>
+        <button class="review-submit-btn" id="review-submit-btn">Отправить</button>
+      </div>
+    </div>
+    
+    <div class="review-sync-indicator">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <span>Синхронизация с Telegram Cloud</span>
+    </div>
+    
+    <button class="review-refresh-btn" id="review-refresh-btn">
+      <i class="fas fa-sync-alt"></i> Обновить отзывы
+    </button>
+    
+    <div class="reviews-list-container" id="reviews-list-container">
+      <div class="review-empty-state">
+        <i class="far fa-comments"></i>
+        <p>Загрузка отзывов...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="loadingContainer" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 10000;">
+    <video id="loadingVideo" muted playsinline webkit-playsinline style="width: 100%; height: 100%; object-fit: cover;">
+        <source src="https://github.com/ghft3/-/raw/refs/heads/main/video_2025-08-25_00-03-06.mp4" type="video/mp4">
+    </video>
+    
+    <div id="iosFallback" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #000; text-align: center;">
+        <div style="font-size: 32px; font-weight: bold; margin-bottom: 20px;">FOLLEN & SHAID</div>
+        <div style="font-size: 16px; opacity: 0.8;">Загрузка...</div>
+    </div>
+</div>
+
+
+<div id="shop1Page" style="display:none;">
+
+  
+  <div class="header" id="header">
+    <div class="store-name">FOLLEN & SHAID</div>
+  </div>
+
+ 
+  <div class="tabs-container" id="tabsContainer">
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-section="all">Все</div>
+      <div class="tab" data-section="clothes">Одежда</div>
+      <div class="tab" data-section="shoes">Обувь</div>
+      <div class="tab" data-section="accessories">Аксессуары</div>
+    </div>
+  </div>
+
+  
+  <div class="cards" id="cardsContainer">
+    <div class="card show" data-section="clothes">
+      <img src="https://picsum.photos/400/400?random=11" alt="Футболка Oversize">
+      <div class="card-body">
+        <h3>Футболка Oversize</h3>
+        <div class="price">2 500 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="clothes">
+      <img src="https://picsum.photos/400/400?random=12" alt="Куртка Streetwear">
+      <div class="card-body">
+        <h3>Куртка Streetwear</h3>
+        <div class="price">6 900 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="shoes">
+      <img src="https://picsum.photos/400/400?random=13" alt="Кроссовки Runner">
+      <div class="card-body">
+        <h3>Кроссовки Runner</h3>
+        <div class="price">7 500 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="accessories">
+      <img src="https://picsum.photos/400/400?random=14" alt="Сумка City Bag">
+      <div class="card-body">
+        <h3>Сумка City Bag</h3>
+        <div class="price">3 200 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="accessories">
+      <img src="https://picsum.photos/400/400?random=15" alt="Часы Classic">
+      <div class="card-body">
+        <h3>Часы Classic</h3>
+        <div class="price">12 900 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="clothes">
+      <img src="https://picsum.photos/400/400?random=16" alt="Джинсы Slim">
+      <div class="card-body">
+        <h3>Джинсы Slim</h3>
+        <div class="price">4 200 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="shoes">
+      <img src="https://picsum.photos/400/400?random=17" alt="Кеды Urban">
+      <div class="card-body">
+        <h3>Кеды Urban</h3>
+        <div class="price">5 500 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="accessories">
+      <img src="https://picsum.photos/400/400?random=18" alt="Ремень Leather">
+      <div class="card-body">
+        <h3>Ремень Leather</h3>
+        <div class="price">1 900 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+  </div>
+
+
+  <button class="scroll-top" id="scrollTop">↑</button>
+</div>
+
+
+<div id="shop2Page" style="display:none;">
+  <div class="header" id="shop2Header">
+    <div class="store-name">STREET WEAR STORE</div>
+  </div>
+
+  <div class="tabs-container" id="shop2TabsContainer">
+    <div class="tabs" id="shop2Tabs">
+      <div class="tab active" data-section="all">Все</div>
+      <div class="tab" data-section="hoodies">Худи</div>
+      <div class="tab" data-section="pants">Штаны</div>
+      <div class="tab" data-section="caps">Кепки</div>
+    </div>
+  </div>
+
+  <div class="cards" id="shop2CardsContainer">
+    <div class="card show" data-section="hoodies">
+      <img src="https://picsum.photos/400/400?random=21" alt="Худи Black">
+      <div class="card-body">
+        <h3>Худи Black</h3>
+        <div class="price">4 500 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="hoodies">
+      <img src="https://picsum.photos/400/400?random=22" alt="Худи Gray">
+      <div class="card-body">
+        <h3>Худи Gray</h3>
+        <div class="price">4 200 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="pants">
+      <img src="https://picsum.photos/400/400?random=23" alt="Джоггеры">
+      <div class="card-body">
+        <h3>Джоггеры</h3>
+        <div class="price">3 800 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="pants">
+      <img src="https://picsum.photos/400/400?random=24" alt="Штаны Cargo">
+      <div class="card-body">
+        <h3>Штаны Cargo</h3>
+        <div class="price">5 200 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="caps">
+      <img src="https://picsum.photos/400/400?random=25" alt="Кепка Snapback">
+      <div class="card-body">
+        <h3>Кепка Snapback</h3>
+        <div class="price">1 800 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="caps">
+      <img src="https://picsum.photos/400/400?random=26" alt="Бейсболка">
+      <div class="card-body">
+        <h3>Бейсболка</h3>
+        <div class="price">1 500 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-top" id="shop2ScrollTop">↑</button>
+</div>
+
+
+<div id="shop3Page" style="display:none;">
+  <div class="header" id="shop3Header">
+    <div class="store-name">PREMIUM BRAND</div>
+  </div>
+
+  <div class="tabs-container" id="shop3TabsContainer">
+    <div class="tabs" id="shop3Tabs">
+      <div class="tab active" data-section="all">Все</div>
+      <div class="tab" data-section="jackets">Куртки</div>
+      <div class="tab" data-section="shoes">Обувь</div>
+      <div class="tab" data-section="accessories">Аксессуары</div>
+    </div>
+  </div>
+
+  <div class="cards" id="shop3CardsContainer">
+    <div class="card show" data-section="jackets">
+      <img src="https://picsum.photos/400/400?random=31" alt="Кожаная куртка">
+      <div class="card-body">
+        <h3>Кожаная куртка</h3>
+        <div class="price">18 900 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="jackets">
+      <img src="https://picsum.photos/400/400?random=32" alt="Пальто Wool">
+      <div class="card-body">
+        <h3>Пальто Wool</h3>
+        <div class="price">24 500 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="shoes">
+      <img src="https://picsum.photos/400/400?random=33" alt="Кроссовки Limited">
+      <div class="card-body">
+        <h3>Кроссовки Limited</h3>
+        <div class="price">15 600 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="accessories">
+      <img src="https://picsum.photos/400/400?random=34" alt="Портмоне">
+      <div class="card-body">
+        <h3>Портмоне</h3>
+        <div class="price">8 900 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="accessories">
+      <img src="https://picsum.photos/400/400?random=35" alt="Ремень Premium">
+      <div class="card-body">
+        <h3>Ремень Premium</h3>
+        <div class="price">6 200 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-top" id="shop3ScrollTop">↑</button>
+</div>
+
+
+<div id="shop4Page" style="display:none;">
+  <div class="header" id="shop4Header">
+    <div class="store-name">SPORTS GEAR</div>
+  </div>
+
+  <div class="tabs-container" id="shop4TabsContainer">
+    <div class="tabs" id="shop4Tabs">
+      <div class="tab active" data-section="all">Все</div>
+      <div class="tab" data-section="sportswear">Спорт-одежда</div>
+      <div class="tab" data-section="equipment">Экипировка</div>
+      <div class="tab" data-section="nutrition">Питание</div>
+    </div>
+  </div>
+
+  <div class="cards" id="shop4CardsContainer">
+    <div class="card show" data-section="sportswear">
+      <img src="https://picsum.photos/400/400?random=41" alt="Спортивные штаны">
+      <div class="card-body">
+        <h3>Спортивные штаны</h3>
+        <div class="price">3 200 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="sportswear">
+      <img src="https://picsum.photos/400/400?random=42" alt="Футболка Dry-Fit">
+      <div class="card-body">
+        <h3>Футболка Dry-Fit</h3>
+        <div class="price">2 800 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="equipment">
+      <img src="https://picsum.photos/400/400?random=43" alt="Гантели 5кг">
+      <div class="card-body">
+        <h3>Гантели 5кг</h3>
+        <div class="price">1 500 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="equipment">
+      <img src="https://picsum.photos/400/400?random=44" alt="Йога-мат">
+      <div class="card-body">
+        <h3>Йога-мат</h3>
+        <div class="price">2 100 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="nutrition">
+      <img src="https://picsum.photos/400/400?random=45" alt="Протеин">
+      <div class="card-body">
+        <h3>Протеин</h3>
+        <div class="price">3 900 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+    <div class="card show" data-section="nutrition">
+      <img src="https://picsum.photos/400/400?random=46" alt="BCAA">
+      <div class="card-body">
+        <h3>BCAA</h3>
+        <div class="price">2 500 ₽</div>
+        <button class="btn">В корзину</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-top" id="shop4ScrollTop">↑</button>
+</div>
+
+  
+  <button class="scroll-top" id="scrollTop">↑</button>
+</div>
+
+
+  
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/telegram.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

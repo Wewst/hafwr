@@ -1,0 +1,12 @@
+{
+  "name": "telegram-webapp",
+  "version": "1.0.0",
+  "description": "Telegram WebApp",
+  "scripts": {
+    "start": "npx http-server -p 8080 -c-1 --cors"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
+
